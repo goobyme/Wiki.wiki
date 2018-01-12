@@ -1,1 +1,10 @@
-Welcome to the Wiki wiki!
+# Installation
+`pip install bs4` That's it. Anaconda includes this package by default.
+
+# Selecting Elements 
+
+# Iterating over Elements 
+
+# Iterating over Pages
+
+
