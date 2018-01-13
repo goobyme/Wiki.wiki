@@ -76,7 +76,7 @@ The datatype of the object within the list is `vobject.base.ContentLine`, requir
 # Common Bugs and Workarounds
 
 ## VObject Sucks 
-While the VCF format should be a godsend for scraping, it can still be a pain to parse for one main reason: VObject sucks . Maybe you will have better luck with the package and make me look the fool, but the 
+While the VCF format should be a godsend for scraping, it can still be a pain to parse for one main reason: VObject, for the purposes of parsing VCFs, sucks. Maybe you will have better luck with the package and make me look the fool, but the 
 
 
 ## Edting VCF Text
