@@ -71,7 +71,7 @@ This seems great, however, the output dictionary is itself difficult to parse. F
 
     'n': [<N{} Employee Name >] 
 
-The datatype of the object within the list `vobject.base.ContentLine`, requiring further parsing. Personally I have never used this method to parse a VCard, but, due to reasons explained in the "Common Bugs and Workarounds" section the dictionary method may provide a more procedural means to parse the VCard object. Regardless, either method of parsing a VCF requires digging around to determine the VCard object attributes. 
+The datatype of the object within the list `vobject.base.ContentLine`, requiring further parsing. Personally I have never used this method in my scripts, but, due to reasons explained in the "Common Bugs and Workarounds" section the dictionary method may provide a more procedural means to parse the VCard object. Regardless, either method of parsing a VCF requires digging around to determine the VCard object attributes. 
 
 # Common Bugs and Workarounds
 
