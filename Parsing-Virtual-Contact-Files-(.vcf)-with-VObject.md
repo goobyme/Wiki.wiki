@@ -40,11 +40,14 @@ This provides us with a simple string to pass through VObject to parse. However,
         pass
 
 ## Parsing a VCF 
-Assuming the string version of the VCF is properly formatted (which is a big assumption, check "Editing VCF Text"), you can now proceed to parse the VCF using VObject to export the desired JSON object. To create a VObject VCard object, use
+Assuming the string version of the VCF is properly formatted (which is a big assumption, **check "Editing VCF Text"**), you can now proceed to parse the VCF using VObject to export the desired JSON object. To create a VObject VCard object, use
 
     vc = vobject.readOne(vcf_string)
 
+### Attributes Method
 To access certain piece of information in this newly created VCard object, VObject requires you call certain attributes of the VCard object. For instance to access the contact's name information
+
+    vc = vobject.readOne(vcf_string)
 
     e = {}
     e['Prefix'] = vc.n.value.prefix
@@ -53,14 +56,27 @@ To access certain piece of information in this newly created VCard object, VObje
     e['MiddleName'] = vc.n.value.additional
     e['Suffix'] = vc.n.value.suffix
 
-While name data is practically uniform across all VCards, for contact and address data such as State or Mobile Phone each firm can vary widely in the structure of this data. Unfortunately, VObject's documentation leaves a lot to be desired, so we must determine how the VCard object stores this data ourselves. 
+While name data is uniform across all VCards, **the structure of contact and address data varies widely across firms**. Unfortunately, VObject's documentation leaves a lot to be desired, so we must determine how the VCard object stores this data ourselves. 
 
 I recommend using a debugger of some kind (I use PyCharm's built in debugger) and using the variable watch function to dig through the attributes of the VCard object. As always, the python console is also great for debugging to check if you are calling to correct value. 
+
+### Dictionary Method
+Alternatively, you can get a dictionary of the VCF contents with 
+
+    vc = vobject.readOne(vcf_string)
+
+    vc_dic = vc.contents
+
+This seems great, however, the output dictionary is itself difficult to parse. For instance the name entry would read
+
+    'n': [<N{} Employee Name >] 
+
+The datatype of the object within the list `vobject.base.ContentLine`, requiring further parsing. Personally I have never used this method to parse a VCard, but, due to reasons explained in the "Common Bugs and Workarounds" section the dictionary method may provide a more procedural means to parse the VCard object. Regardless, either method of parsing a VCF requires digging around to determine the VCard object attributes. 
 
 # Common Bugs and Workarounds
 
 ## VObject Sucks 
-While the VCF format should be a godsend for the purpose of scraping it can still be a pain to parse for one reason: VObject plain sucks as a package. Maybe you will have better luck with the package and make me look the fool, but the 
+While the VCF format should be a godsend for scraping, it can still be a pain to parse for one main reason: VObject sucks . Maybe you will have better luck with the package and make me look the fool, but the 
 
 
 ## Edting VCF Text
